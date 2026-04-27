@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Aturan: Hanya yang punya role 'admin' yang diizinkan
+        Gate::define('admin-only', function ($user) {
+            return $user->role === 'admin';
+        });
     }
 }
